@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedRelief - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logo.png" alt="MedRelief Logo" onerror="this.src='https://via.placeholder.com/56x56.png?text=💊';" />
+        <div class="brand">
+          <h1>MedRelief</h1>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>Login</h2>
+      <input id="loginEmail" type="email" placeholder="Email" />
+      <input id="loginPassword" type="password" placeholder="Password" />
+      <button class="btn primary" id="loginBtn">Login</button>
+      <p>Don't have an account? <a href="signup.html">Signup</a></p>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 MedRelief</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const msg = document.getElementById('loginMsg');
+      if (!email || !pass) {
+        msg.textContent = "Please fill both fields.";
+        msg.style.color = 'red';
+        return;
+      }
+      // Very simple local "auth" using localStorage for demo
+      const users = JSON.parse(localStorage.getItem('mr_users') || '{}');
+      if (users[email] && users[email].password === pass) {
+        localStorage.setItem('mr_user', JSON.stringify({ email }));
+        msg.textContent = "Login successful!";
+        msg.style.color = 'green';
+        setTimeout(() => window.location.href = 'index.html', 900);
+      } else {
+        msg.textContent = "Invalid credentials.";
+        msg.style.color = 'red';
+      }
+    });
+  </script>
+</body>
+</html>

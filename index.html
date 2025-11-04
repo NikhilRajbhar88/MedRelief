@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedRelief - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <!-- If you add images/logo.png in images/ it'll be used automatically -->
+        <img src="images/logo.png" alt="MedRelief Logo" onerror="this.src='https://via.placeholder.com/56x56.png?text=💊';" />
+        <div class="brand">
+          <h1>MedRelief</h1>
+          <small>Affordable Medicines for Everyone</small>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+        <li><a href="cart.html">Cart <span id="cartCountTop">(0)</span></a></li>
+        <li><a href="verify.html">Verification</a></li>
+        <li><a href="admin.html">Admin</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h2>Affordable Medicines for Everyone</h2>
+        <p>Search, view details, and add medicines to your cart. Quick, safe, and convenient delivery.</p>
+
+        <div class="search-wrap">
+          <input id="homeSearch" type="search" placeholder="Search medicines..." />
+          <button id="searchBtn">Search</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="medicines.html">Browse Medicines</a>
+          <a class="btn" href="verify.html">Get Discount</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/banner.jpg" alt="Healthcare banner" onerror="this.src='https://via.placeholder.com/800x450.png?text=MedRelief+Banner';" />
+      </div>
+    </section>
+
+    <section class="featured">
+      <h3>Popular Medicines</h3>
+      <div id="featuredGrid" class="grid"></div>
+      <p id="featuredMsg" class="muted-text"></p>
+    </section>
+
+    <section class="about">
+      <h3>Why MedRelief?</h3>
+      <p>We provide reliable information about medicines, prices, and safe usage to help you make informed decisions. Verified discounts for underprivileged users through a simple document upload process.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 MedRelief | support@medrelief.com | +91 98765 43210</p>
+      <div class="social">
+        <a href="#" title="Twitter">Twitter</a> •
+        <a href="#" title="Facebook">Facebook</a> •
+        <a href="#" title="Instagram">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- 🔹 Load Featured Medicines from Firebase -->
+  <script type="module">
+    import { db } from './firebase-config.js';
+    import { getDocs, collection, query, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const featuredGrid = document.getElementById("featuredGrid");
+    const featuredMsg = document.getElementById("featuredMsg");
+
+    async function loadFeatured() {
+      featuredMsg.textContent = "Loading popular medicines...";
+      try {
+        const q = query(collection(db, "medicines"), limit(6));
+        const snapshot = await getDocs(q);
+        featuredGrid.innerHTML = "";
+
+        if (snapshot.empty) {
+          featuredMsg.textContent = "No medicines added yet. Please check back later.";
+          return;
+        }
+
+        snapshot.forEach((doc) => {
+          const med = doc.data();
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <img src="${med.image || 'https://via.placeholder.com/200x150.png?text=Medicine'}" alt="${med.name}">
+            <h4>${med.name}</h4>
+            <p>${med.details || 'No description available.'}</p>
+            <div class="price">₹${med.price}</div>
+            <div class="actions">
+              <a href="medicines.html" class="btn primary">View</a>
+            </div>
+          `;
+          featuredGrid.appendChild(card);
+        });
+
+        featuredMsg.textContent = "";
+      } catch (error) {
+        featuredMsg.textContent = "Failed to load medicines.";
+        console.error(error);
+      }
+    }
+
+    loadFeatured();
+  </script>
+
+  <script>
+    // Home search behavior
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const q = document.getElementById('homeSearch').value.trim();
+      if (!q) location.href = 'medicines.html';
+      else location.href = `medicines.html?search=${encodeURIComponent(q)}`;
+    });
+  </script>
+</body>
+</html>

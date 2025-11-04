@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedRelief - Medicines</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logo.png" alt="MedRelief Logo" onerror="this.src='https://via.placeholder.com/56x56.png?text=💊';" />
+        <div class="brand">
+          <h1>MedRelief</h1>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="medicines.html">Medicines</a></li>
+        <li><a href="cart.html">Cart <span id="cartCount">(0)</span></a></li>
+        <li><a href="verify.html">Verification</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="page-header">
+      <h2>Medicines Catalog</h2>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Search medicines by name or usage..." />
+        <select id="sortSelect" title="Sort">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <div id="medicineGrid" class="grid"></div>
+      <div id="noResults" class="noresults" style="display:none">No medicines found.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 MedRelief</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // On medicines page, read query param search
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('search') || '';
+    if (q) {
+      document.getElementById('searchInput').value = q;
+    }
+    // initialize grid
+    window.renderMedicinesPage && window.renderMedicinesPage();
+  </script>
+</body>
+</html>

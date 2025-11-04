@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedRelief - Medicine Details</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logo.png" alt="MedRelief Logo" onerror="this.src='https://via.placeholder.com/56x56.png?text=💊';" />
+        <div class="brand">
+          <h1>MedRelief</h1>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+        <li><a href="cart.html">Cart <span id="cartCountDet">(0)</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <div id="detailCard" class="detail-card"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 MedRelief</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // get medicine id from query param ?id=paracetamol
+    const pid = new URLSearchParams(window.location.search).get('id');
+    if (!pid) {
+      document.getElementById('detailCard').innerHTML = '<p style="padding:20px">No medicine selected.</p>';
+    } else {
+      window.renderDetailsPage && window.renderDetailsPage(pid);
+    }
+  </script>
+</body>
+</html>

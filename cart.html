@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedRelief - Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logo.png" alt="MedRelief Logo" onerror="this.src='https://via.placeholder.com/56x56.png?text=💊';" />
+        <div class="brand">
+          <h1>MedRelief</h1>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+        <li><a class="active" href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <h2>Your Cart</h2>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartEmpty" class="noresults" style="display:none">Your cart is empty.</div>
+
+    <div class="cart-summary" id="cartSummary" style="display:none">
+      <p>Subtotal: ₹<span id="subtotal">0</span></p>
+      <p>Discount: ₹<span id="discount">0</span></p>
+      <p><strong>Total: ₹<span id="total">0</span></strong></p>
+      <div class="cart-actions">
+        <a class="btn" href="medicines.html">Continue Shopping</a>
+        <a class="btn primary" id="proceedBtn" href="verify.html">Proceed to Verification</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 MedRelief</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    window.renderCartPage && window.renderCartPage();
+  </script>
+</body>
+</html>

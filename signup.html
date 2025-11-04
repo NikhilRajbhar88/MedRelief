@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedRelief - Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logo.png" alt="MedRelief Logo" onerror="this.src='https://via.placeholder.com/56x56.png?text=💊';" />
+        <div class="brand">
+          <h1>MedRelief</h1>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <input id="signupEmail" type="email" placeholder="Email" />
+      <input id="signupPassword" type="password" placeholder="Password" />
+      <input id="signupConfirm" type="password" placeholder="Confirm Password" />
+      <button class="btn primary" id="signupBtn">Signup</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+      <div id="signupMsg" class="msg"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 MedRelief</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('signupBtn').addEventListener('click', () => {
+      const email = document.getElementById('signupEmail').value.trim();
+      const pass = document.getElementById('signupPassword').value.trim();
+      const conf = document.getElementById('signupConfirm').value.trim();
+      const msg = document.getElementById('signupMsg');
+      if (!email || !pass || !conf) {
+        msg.textContent = "Please fill all fields.";
+        msg.style.color = 'red';
+        return;
+      }
+      if (pass !== conf) {
+        msg.textContent = "Passwords do not match.";
+        msg.style.color = 'red';
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem('mr_users') || '{}');
+      if (users[email]) {
+        msg.textContent = "Account already exists.";
+        msg.style.color = 'red';
+        return;
+      }
+      users[email] = { password: pass, created: Date.now() };
+      localStorage.setItem('mr_users', JSON.stringify(users));
+      localStorage.setItem('mr_user', JSON.stringify({ email }));
+      msg.textContent = "Account created! Redirecting...";
+      msg.style.color = 'green';
+      setTimeout(() => window.location.href = 'index.html', 900);
+    });
+  </script>
+</body>
+</html>

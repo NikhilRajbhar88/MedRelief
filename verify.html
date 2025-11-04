@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedRelief - Verification</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logo.png" alt="MedRelief Logo" onerror="this.src='https://via.placeholder.com/56x56.png?text=💊';" />
+        <div class="brand">
+          <h1>MedRelief</h1>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <h2>Discounted Access Verification</h2>
+    <p>Upload a valid ID or prescription to request discounted access.</p>
+
+    <div class="verify-card">
+      <input id="docName" type="text" placeholder="Your full name" />
+      <input id="docEmail" type="email" placeholder="Email" />
+      <input id="docFile" type="file" accept=".jpg,.png,.pdf" />
+      <button class="btn primary" id="uploadBtn">Upload Document</button>
+
+      <div id="uploadMsg" class="msg"></div>
+      <div id="uploadedList"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 MedRelief</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('uploadBtn').addEventListener('click', () => {
+      const name = document.getElementById('docName').value.trim();
+      const email = document.getElementById('docEmail').value.trim();
+      const file = document.getElementById('docFile').files[0];
+      const msg = document.getElementById('uploadMsg');
+      if (!name || !email || !file) {
+        msg.textContent = "Please fill all fields and select a file.";
+        msg.style.color = 'red';
+        return;
+      }
+      // we cannot actually upload to server in static demo.
+      // Save metadata to localStorage to simulate verification request.
+      const uploads = JSON.parse(localStorage.getItem('mr_uploads') || '[]');
+      uploads.push({
+        id: 'u_' + Date.now(),
+        name, email, filename: file.name, time: new Date().toISOString()
+      });
+      localStorage.setItem('mr_uploads', JSON.stringify(uploads));
+      msg.textContent = "Document uploaded — verification pending.";
+      msg.style.color = 'green';
+      renderUploads();
+    });
+
+    function renderUploads() {
+      const list = document.getElementById('uploadedList');
+      const uploads = JSON.parse(localStorage.getItem('mr_uploads') || '[]');
+      if (!uploads.length) {
+        list.innerHTML = '<p>No uploads yet.</p>';
+        return;
+      }
+      list.innerHTML = uploads.map(u => `
+        <div class="upload-row">
+          <strong>${u.filename}</strong> • ${u.name} • ${new Date(u.time).toLocaleString()}
+        </div>
+      `).join('');
+    }
+    renderUploads();
+  </script>
+</body>
+</html>
